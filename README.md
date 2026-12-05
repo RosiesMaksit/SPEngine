@@ -91,10 +91,10 @@ MyData* data  = (MyData*)Registry::GetPoolData(poolId, id);
 
 // Удаление сущности:
 Registry::DestroyEntity(id);
-/* end */
+```
 
 **Флаги сущности делятся на три группы:**
-/* cpp */
+```cpp
 // 1. Базовые флаги (Registry::SetBasicFlag / ClearBasicFlag / SetABR):
 ACTIVE      = 1 << 0, // Сущность жива
 VISIBLE     = 1 << 1, // Отрисовывается
