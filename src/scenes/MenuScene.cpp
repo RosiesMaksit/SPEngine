@@ -49,17 +49,17 @@ int MenuScene::Initialize() {
 }
 
 void MenuScene::Update() {
-    if (Pad::states & PAD_UP) {
+    if (Pad::pad[0] & PAD_UP) {
         if (can_navigate && selected_item > 0) {
             selected_item--;
             can_navigate = 0;
         }
-    } else if (Pad::states & PAD_DOWN) {
+    } else if (Pad::pad[0] & PAD_DOWN) {
         if (can_navigate && selected_item < 1) {
             selected_item++;
             can_navigate = 0;
         }
-    } else if (!(Pad::states & (PAD_UP | PAD_DOWN))) {
+    } else if (!(Pad::pad[0] & (PAD_UP | PAD_DOWN))) {
         can_navigate = 1;
     }
 
@@ -71,7 +71,7 @@ void MenuScene::Update() {
         Registry::SetColor(ids[1], 200, 200, 0);
     }
 
-    if (Pad::states & PAD_START) {
+    if (Pad::pad[0] & PAD_START) {
         if (selected_item == 0) {
             Game::SetScene("TEST.SCN", 1, 1);
         } else if (selected_item == 1) {

@@ -22,11 +22,13 @@ typedef enum {
 
 class Pad {
     static uint8_t pad_buff[2][34];
-    static PADTYPE* pad;
+    static PADTYPE* padtype[2];
 
     public:
     static PadButton bindings[STATES_MAX];
-    static uint16_t states;
+    static uint16_t pad[2];
+    static uint16_t pistol;
+    static uint16_t mouse;
 
     static int Initialize();
     static void Update();

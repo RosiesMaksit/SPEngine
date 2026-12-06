@@ -33,23 +33,23 @@ int TestScene::Initialize() {
 
     static const Polygon CUBE_DATA[12] = {
         // Передняя грань
-        {{ {-50, -50,  50}, { 50, -50,  50}, { 50,  50,  50} }, {0, 0, 0}, {0, 0, 0}},
-        {{ {-50, -50,  50}, { 50,  50,  50}, {-50,  50,  50} }, {0, 0, 0}, {0, 0, 0}},
+        {{ {-50, -50,  50}, { 50, -50,  50}, { 50,  50,  50} }, {0, 15, 15}, {0, 0, 15}},
+        {{ {-50, -50,  50}, { 50,  50,  50}, {-50,  50,  50} }, {0, 15, 0}, {0, 15, 15}},
         // Задняя грань
-        {{ { 50, -50, -50}, {-50, -50, -50}, {-50,  50, -50} }, {0, 0, 0}, {0, 0, 0}},
-        {{ { 50, -50, -50}, {-50,  50, -50}, { 50,  50, -50} }, {0, 0, 0}, {0, 0, 0}},
+        {{ { 50, -50, -50}, {-50, -50, -50}, {-50,  50, -50} }, {0, 15, 15}, {0, 0, 15}},
+        {{ { 50, -50, -50}, {-50,  50, -50}, { 50,  50, -50} }, {0, 15, 0}, {0, 15, 15}},
         // Верхняя грань
-        {{ {-50,  50,  50}, { 50,  50,  50}, { 50,  50, -50} }, {0, 0, 0}, {0, 0, 0}},
-        {{ {-50,  50,  50}, { 50,  50, -50}, {-50,  50, -50} }, {0, 0, 0}, {0, 0, 0}},
+        {{ {-50,  50,  50}, { 50,  50,  50}, { 50,  50, -50} }, {0, 15, 15}, {0, 0, 15}},
+        {{ {-50,  50,  50}, { 50,  50, -50}, {-50,  50, -50} }, {0, 15, 0}, {0, 15, 15}},
         // Нижняя грань
-        {{ {-50, -50, -50}, { 50, -50, -50}, { 50, -50,  50} }, {0, 0, 0}, {0, 0, 0}},
-        {{ {-50, -50, -50}, { 50, -50,  50}, {-50, -50,  50} }, {0, 0, 0}, {0, 0, 0}},
+        {{ {-50, -50, -50}, { 50, -50, -50}, { 50, -50,  50} }, {0, 15, 15}, {0, 0, 15}},
+        {{ {-50, -50, -50}, { 50, -50,  50}, {-50, -50,  50} }, {0, 15, 0}, {0, 15, 15}},
         // Правая грань
-        {{ { 50, -50,  50}, { 50, -50, -50}, { 50,  50, -50} }, {0, 0, 0}, {0, 0, 0}},
-        {{ { 50, -50,  50}, { 50,  50, -50}, { 50,  50,  50} }, {0, 0, 0}, {0, 0, 0}},
+        {{ { 50, -50,  50}, { 50, -50, -50}, { 50,  50, -50} }, {0, 15, 15}, {0, 0, 15}},
+        {{ { 50, -50,  50}, { 50,  50, -50}, { 50,  50,  50} }, {0, 15, 0}, {0, 15, 15}},
         // Левая грань
-        {{ {-50, -50, -50}, {-50, -50,  50}, {-50,  50,  50} }, {0, 0, 0}, {0, 0, 0}},
-        {{ {-50, -50, -50}, {-50,  50,  50}, {-50,  50, -50} }, {0, 0, 0}, {0, 0, 0}}
+        {{ {-50, -50, -50}, {-50, -50,  50}, {-50,  50,  50} }, {0, 15, 15}, {0, 0, 15}},
+        {{ {-50, -50, -50}, {-50,  50,  50}, {-50,  50, -50} }, {0, 15, 0}, {0, 15, 15}}
     };
 
     MeshData mesh = Geometry::LoadMesh(CUBE_DATA, 12);
@@ -73,6 +73,7 @@ int TestScene::Initialize() {
     uint32_t* ball_data = Parser::LoadFile();
     uint16_t tex_id = Render::LoadTexture(ball_data);
     Registry::SetTextureID(objId, tex_id, 0, 0, 16, 16, 1, 1);
+    Registry::SetTextureID(testId, tex_id, 0, 0, 16, 16, 0, 0);
 
     Parser::Play(2);
     return 0;
@@ -87,33 +88,33 @@ void TestScene::Update() {
 
     Position pos = Registry::GetPosition(objId);
 
-    if (Pad::states & PAD_START) {
-        if (Pad::states & PAD_UP)    velocity.y -= 16;
-        if (Pad::states & PAD_DOWN)  velocity.y += 16;
-        if (Pad::states & PAD_LEFT)  velocity.x -= 16;
-        if (Pad::states & PAD_RIGHT) velocity.x += 16;
+    if (Pad::pad[0] & PAD_START) {
+        if (Pad::pad[0] & PAD_UP)    velocity.y -= 16;
+        if (Pad::pad[0] & PAD_DOWN)  velocity.y += 16;
+        if (Pad::pad[0] & PAD_LEFT)  velocity.x -= 16;
+        if (Pad::pad[0] & PAD_RIGHT) velocity.x += 16;
     } else {
         // Двигаем 3D-камеру (или Pos2D, если хочешь двигать 2D-слой)
-        if (Pad::states & PAD_UP)    camera.Pos3D.y -= 16;
-        if (Pad::states & PAD_DOWN)  camera.Pos3D.y += 16;
-        if (Pad::states & PAD_LEFT)  camera.Pos3D.x -= 16;
-        if (Pad::states & PAD_RIGHT) camera.Pos3D.x += 16;
+        if (Pad::pad[0] & PAD_UP)    camera.Pos3D.y -= 16;
+        if (Pad::pad[0] & PAD_DOWN)  camera.Pos3D.y += 16;
+        if (Pad::pad[0] & PAD_LEFT)  camera.Pos3D.x -= 16;
+        if (Pad::pad[0] & PAD_RIGHT) camera.Pos3D.x += 16;
     }
 
-    if (Pad::states & PAD_R1) Game::SetScene("TEST.SCN", 2, 3);
-    if (Pad::states & PAD_CROSS && onClick) {
+    if (Pad::pad[0] & PAD_R1) Game::SetScene("TEST.SCN", 2, 3);
+    if (Pad::pad[0] & PAD_CROSS && onClick) {
         Parser::Pause();
         onClick = 0;
     }
-    if (Pad::states & PAD_CIRCLE && onClick) {
+    if (Pad::pad[0] & PAD_CIRCLE && onClick) {
         Parser::Resume();
         onClick = 0;
     }
-    if (!(Pad::states & PAD_CROSS) && !(Pad::states & PAD_CIRCLE)) onClick = 1;
+    if (!(Pad::pad[0] & PAD_CROSS) && !(Pad::pad[0] & PAD_CIRCLE)) onClick = 1;
 
     if (!Parser::IsPlaying()) Parser::Play(2);
 
-    if (Pad::states & PAD_TRIANGLE) Game::SetScene("MENU.SCN", 2, 3);
+    if (Pad::pad[0] & PAD_TRIANGLE) Game::SetScene("MENU.SCN", 2, 3);
 
     velocity.x = SIGN(velocity.x) > 0 ? MIN(velocity.x, 32) : MAX(velocity.x, -32);
     velocity.y = SIGN(velocity.y) > 0 ? MIN(velocity.y, 32) : MAX(velocity.y, -32);
