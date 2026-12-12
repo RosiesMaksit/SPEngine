@@ -33,7 +33,6 @@
 
 class NAMEScene : public Scene {
 public:
-    NAMEScene();
     int  Initialize() override;
     void Update()     override;
     void Shutdown()   override;
