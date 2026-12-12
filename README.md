@@ -29,7 +29,7 @@
 #ifndef NAMESCENE
 #define NAMESCENE
 
-class Scene;
+#include <scene.hpp>
 
 class NAMEScene : public Scene {
 public:
