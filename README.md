@@ -1,4 +1,4 @@
-# SimplePlay Engine
+# SPEngine
 ![Текст, если картинка не загрузится](assets/example.png)
 <br>
 Фреймворк для разработки игр на Sony PlayStation 1 (C++ 12.3.0, PSn00bSDK).
